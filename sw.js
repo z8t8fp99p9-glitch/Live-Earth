@@ -1,7 +1,7 @@
 /* LIVE // EARTH V155 — minimal essential shell with on-demand Stacks feature modules. */
 const CACHE_PREFIX = "live-earth-shell-";
 const BUILD_ID = "v155-on-demand-feature-views";
-const CACHE_NAME = "live-earth-shell-v155-on-demand-feature-views";
+const CACHE_NAME = "live-earth-shell-v156-earth-orb-artwork";
 const OPTIONAL_CACHE = "live-earth-optional-v1";
 const OPTIONAL_LIMIT = 48;
 const APP_SHELL = [
