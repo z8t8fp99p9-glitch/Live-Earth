@@ -15,7 +15,7 @@ This document is the high-level map of the running application. Detailed contrac
 
 - **Prime Earth** is the Home-owned globe and scene. It is not the Earth Engine.
 - **Earth Engine** (`EarthEngine/Core/earth-engine.js`) is the reusable factory for independent Earth globe instances. Each Engine-owned view owns its scene, camera, renderer and lifecycle; quaternion-only viewpoint continuity is the shared handoff.
-- **Earth View** (`Earth/earth-view-controller.js`) creates its own Engine globe. `Earth/location.html` is a separate standalone location view.
+- **Earth View** (`Earth/earth-view-controller.js`) creates its own full-screen Engine globe. The retired standalone location page and legacy renderer have been removed; the shared Earth Engine remains the globe implementation.
 - Existing features that intentionally attach to Prime Earth use `window.LiveEarthPrimeScene`. `window.LiveEarthScene` is a compatibility alias only; new code must not use it to blur Prime Earth and Engine ownership.
 - Moon and Sun remain separate views, controllers, renderers and state. They share a sky host and astronomy utilities, not a view implementation.
 
