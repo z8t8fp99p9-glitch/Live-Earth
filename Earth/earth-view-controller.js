@@ -32,7 +32,6 @@
   let earthMesh = null;
   let earthGlobe = null;
   let earthInteractions = null;
-  let earthAdministrativeLayer = null;
   let active = false;
   let activationGeneration = 0;
   let initialized = false;
@@ -87,10 +86,7 @@
     if (!active || !renderer || !scene || !camera || drawFrame) return;
     drawFrame = requestAnimationFrame(() => {
       drawFrame = 0;
-      if (active && renderer && scene && camera) {
-        earthAdministrativeLayer?.update(camera.position.z);
-        renderer.render(scene, camera);
-      }
+      if (active && renderer && scene && camera) renderer.render(scene, camera);
     });
   }
 
@@ -137,7 +133,6 @@
     const limits = zoomLimits();
     camera.position.z = clamp(distance, limits.minimum, limits.maximum);
     camera.lookAt(0, 0, 0);
-    earthAdministrativeLayer?.update(camera.position.z);
     queueDraw();
   }
 
@@ -363,30 +358,6 @@
       earthGroup = earthGlobe.group;
       earthMesh = earthGlobe.surface;
       scene.add(earthGroup);
-
-      // Administrative boundaries are an independent overlay. Their Natural Earth
-      // GeoJSON is cached in the browser Cache API after the first online load.
-      try {
-        const boundaryModule = await import("../EarthEngine/Graphics/earth-administrative-layers.js");
-        if (boundaryModule && window.LiveEarthAdministrativeLayers) {
-          window.__liveEarthAdministrativeLayerPromise = window.LiveEarthAdministrativeLayers.create({
-            THREE: T,
-            earthGroup,
-            cameraDistance: () => camera?.position?.z ?? Infinity
-          }).then(layer => {
-            earthAdministrativeLayer = layer;
-            layer.update(camera?.position?.z ?? Infinity);
-            queueDraw();
-            return layer;
-          }).catch(error => {
-            console.warn("[LIVE // EARTH] Country/state boundaries could not be loaded; the base globe remains available.", error);
-            return null;
-          });
-        }
-      } catch (error) {
-        console.warn("[LIVE // EARTH] Administrative boundary module unavailable.", error);
-      }
-
       earthInteractions = attachSurfaceAnchoredInteractions();
       initialized = true;
       resizeRenderer(true);
